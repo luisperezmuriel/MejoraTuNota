@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MejoraTuNota – Simulador de respuestas “corregidas” para la EBAU</title>
+  <meta name="description" content="MejoraTuNota es una landing para presentar un simulador de respuestas corregidas por IA, adaptado a la EBAU. Feedback inmediato y claro para subir tu nota." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Suaviza el desplazamiento a anchors */
+    html { scroll-behavior: smooth; }
+    /* Utilidad para fondos con imagen + overlay degradado */
+    .bg-cover-grad {
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .bg-cover-grad::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.35));
+      z-index: 0;
+    }
+    .bg-img-1 { background-image: url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1600&q=80'); }
+    .bg-img-2 { background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80'); }
+    .bg-img-3 { background-image: url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=80'); }
+    .bg-img-4 { background-image: url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1600&q=80'); }
+
+    /* Tarjetas con efecto vidrio */
+    .glass {
+      background: rgba(255,255,255,0.7);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-800 antialiased">
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2 font-bold text-slate-900 text-lg">
+          <!-- Logo simple -->
+          <span class="inline-flex w-8 h-8 rounded-lg bg-indigo-600 items-center justify-center text-white">M</span>
+          MejoraTuNota
+        </a>
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#beneficios" class="text-slate-700 hover:text-indigo-600">Beneficios</a>
+          <a href="#como-funciona" class="text-slate-700 hover:text-indigo-600">Cómo funciona</a>
+          <a href="#demo" class="text-slate-700 hover:text-indigo-600">Demo</a>
+          <a href="#faq" class="text-slate-700 hover:text-indigo-600">FAQ</a>
+          <a href="#contacto" class="inline-flex items-center bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Contacto</a>
+        </nav>
+        <a href="#contacto" class="md:hidden inline-flex items-center bg-indigo-600 text-white px-3 py-2 rounded-lg hover:bg-indigo-700">Escríbenos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative">
+    <div class="bg-cover-grad bg-img-1">
+      <div class="relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+          <div class="grid lg:grid-cols-2 gap-10 items-center">
+            <div class="text-white">
+              <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+                Sube tu nota en la EBAU con feedback inmediato y claro
+              </h1>
+              <p class="mt-5 text-lg sm:text-xl text-white/90">
+                MejoraTuNota te muestra <span class="font-semibold">cómo responder como en el examen real</span>:
+                detecta errores de contenido, estructura y estilo, y te enseña a ganar puntos.
+              </p>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a href="#demo" class="inline-flex items-center px-6 py-3 rounded-xl bg-white text-slate-900 font-semibold hover:bg-slate-100">
+                  Ver demo rápida
+                </a>
+                <a href="#contacto" class="inline-flex items-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700">
+                  Habla con nosotros
+                </a>
+              </div>
+              <p class="mt-4 text-sm text-white/80">
+                Sin formularios. Escríbenos directamente a <a href="mailto:Luis.perez.muriel@gmail.com" class="underline font-medium">Luis.perez.muriel@gmail.com</a>.
+              </p>
+            </div>
+
+            <!-- Columna de tarjetas visuales -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="glass rounded-2xl p-5 shadow-lg">
+                <div class="text-slate-900 font-semibold">Lengua (Comentario)</div>
+                <p class="text-sm mt-2">“Te falta tesis clara y conclusión. Añade conectores y cita textual breve.”</p>
+                <div class="mt-4 text-xs text-slate-600">+1.5 pts potenciales</div>
+              </div>
+              <div class="glass rounded-2xl p-5 shadow-lg">
+                <div class="text-slate-900 font-semibold">Historia (Tema)</div>
+                <p class="text-sm mt-2">“Incluye el contexto 1931–1933 y referencias a la Constitución del 31.”</p>
+                <div class="mt-4 text-xs text-slate-600">+1.2 pts potenciales</div>
+              </div>
+              <div class="glass rounded-2xl p-5 shadow-lg lg:col-span-2">
+                <div class="flex items-center gap-2 text-slate-900 font-semibold">
+                  <svg width="20" height="20" fill="currentColor" class="text-indigo-600"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 12H9v-2h2v2zm0-4H9V6h2v4z"/></svg>
+                  Corrección instantánea alineada a rúbricas EBAU
+                </div>
+                <p class="text-sm mt-2">Ortografía, estructura y contenido clave por comunidad autónoma.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BENEFICIOS ===== -->
+  <section id="beneficios" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="max-w-3xl">
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900">Por qué MejoraTuNota</h2>
+        <p class="mt-4 text-slate-600 text-lg">
+          Feedback accionable, centrado en cómo se puntúa realmente. Practica, corrige y mejora con cada intento.
+        </p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-10 h-10 rounded-lg bg-indigo-600 text-white items-center justify-center font-bold">1</span>
+            <h3 class="font-semibold text-slate-900">Corrección inmediata</h3>
+          </div>
+          <p class="mt-3 text-slate-600">Recibe una estimación de nota y una guía clara para ganar puntos.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-10 h-10 rounded-lg bg-indigo-600 text-white items-center justify-center font-bold">2</span>
+            <h3 class="font-semibold text-slate-900">Alineado a rúbricas EBAU</h3>
+          </div>
+          <p class="mt-3 text-slate-600">Contenido, estructura y criterios por materia y comunidad.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-10 h-10 rounded-lg bg-indigo-600 text-white items-center justify-center font-bold">3</span>
+            <h3 class="font-semibold text-slate-900">Enfocado en ciencias y letras</h3>
+          </div>
+          <p class="mt-3 text-slate-600">Lengua, Historia, Biología y Química como primera fase; ampliable.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-10 h-10 rounded-lg bg-indigo-600 text-white items-center justify-center font-bold">4</span>
+            <h3 class="font-semibold text-slate-900">Mejoras concretas</h3>
+          </div>
+          <p class="mt-3 text-slate-600">Señala qué falta y propone una versión mejorada de tu respuesta.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-10 h-10 rounded-lg bg-indigo-600 text-white items-center justify-center font-bold">5</span>
+            <h3 class="font-semibold text-slate-900">Historial de progreso</h3>
+          </div>
+          <p class="mt-3 text-slate-600">Visualiza tu evolución por materia y tipo de pregunta.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex w-10 h-10 rounded-lg bg-indigo-600 text-white items-center justify-center font-bold">6</span>
+            <h3 class="font-semibold text-slate-900">Sin fricción</h3>
+          </div>
+          <p class="mt-3 text-slate-600">Sin instalaciones ni formularios. Escríbenos y te damos acceso a la demo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CÓMO FUNCIONA ===== -->
+  <section id="como-funciona" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-slate-900">Cómo funciona</h2>
+          <p class="mt-4 text-slate-600 text-lg">Un flujo simple para practicar como en el examen real.</p>
+
+          <ol class="mt-6 space-y-5">
+            <li class="flex gap-4">
+              <div class="flex-none w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">1</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Elige materia y comunidad</h3>
+                <p class="text-slate-600">Lengua, Historia, Biología o Química; Madrid, Andalucía o C. Valenciana (MVP).</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <div class="flex-none w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">2</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Responde una pregunta tipo EBAU</h3>
+                <p class="text-slate-600">Escribe en 200–300 palabras; replica el formato de examen.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <div class="flex-none w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">3</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Recibe tu corrección</h3>
+                <p class="text-slate-600">Puntuación estimada + comentarios concretos + versión mejorada sugerida.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <div class="flex-none w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">4</div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Itera y progresa</h3>
+                <p class="text-slate-600">Repite con nuevas preguntas y observa tu evolución por criterio.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="mt-8 flex gap-3">
+            <a href="#demo" class="inline-flex items-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Probar demo</a>
+            <a href="#contacto" class="inline-flex items-center px-6 py-3 rounded-xl border border-slate-300 text-slate-800 font-semibold hover:bg-slate-50">Contactar</a>
+          </div>
+        </div>
+
+        <!-- Imagen contextual (decorativa) -->
+        <img
+  src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1600&q=80"
+  alt="Estudiantes en el aula"
+  class="rounded-3xl shadow-xl w-full h-[360px] object-cover"
+/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEMO / CAPTURAS (DECORATIVAS) ===== -->
+  <section id="demo" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900">Una práctica, un salto en tu nota</h2>
+        <p class="mt-4 text-slate-600 text-lg">Visualiza cómo sería la experiencia y el tipo de feedback que recibirás.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <div class="bg-cover-grad bg-img-3 min-h-[220px]"></div>
+          <div class="p-5 bg-white">
+            <h3 class="font-semibold text-slate-900">Lengua – Comentario</h3>
+            <p class="mt-2 text-sm text-slate-600">Detecta tesis débil, añade conectores y corrige ortografía sensible.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <div class="bg-cover-grad bg-img-4 min-h-[220px]"></div>
+          <div class="p-5 bg-white">
+            <h3 class="font-semibold text-slate-900">Historia – Tema</h3>
+            <p class="mt-2 text-sm text-slate-600">Checklist de contenidos clave y cronología para puntuar completo.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <div class="bg-cover-grad bg-img-1 min-h-[220px]"></div>
+          <div class="p-5 bg-white">
+            <h3 class="font-semibold text-slate-900">Biología/Química – Desarrollo</h3>
+            <p class="mt-2 text-sm text-slate-600">Señala definiciones, razonamientos y fórmulas que faltan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#contacto" class="inline-flex items-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Quiero acceso</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIOS ===== -->
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900">Lo que dicen los estudiantes</h2>
+        <p class="mt-4 text-slate-600 text-lg">Resultados reales tras practicar con feedback específico de EBAU.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <figure class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <blockquote class="text-slate-700">“Pasé de un 6,2 a un 7,8 en Lengua. Ver la ‘respuesta mejorada’ me cambió el chip.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Laura – 2º Bach, Sevilla</figcaption>
+        </figure>
+        <figure class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <blockquote class="text-slate-700">“Por fin entendí cómo quieren que responda en España. Mucho más seguro.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Ahmed – 1º Bach, Valencia</figcaption>
+        </figure>
+        <figure class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <blockquote class="text-slate-700">“Me marcaba lo que faltaba para el 10. Repetí 3 veces el mismo tema y subí 1,3 puntos.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Javier – Reintentando EBAU, Valladolid</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900">Preguntas frecuentes</h2>
+        <p class="mt-4 text-slate-600 text-lg">Todo lo esencial antes de empezar.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <h3 class="font-semibold text-slate-900">¿Hay corrección humana?</h3>
+          <p class="mt-2 text-slate-600">El MVP se centra en feedback automático. Más adelante incluiremos revisión por profesorado.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <h3 class="font-semibold text-slate-900">¿Qué materias cubre?</h3>
+          <p class="mt-2 text-slate-600">Lengua, Historia, Biología y Química (fase inicial), ampliable según demanda.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <h3 class="font-semibold text-slate-900">¿Se adapta a mi comunidad?</h3>
+          <p class="mt-2 text-slate-600">Sí. Ajustamos criterios y contenidos clave por CCAA para mayor realismo.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+          <h3 class="font-semibold text-slate-900">¿Necesito instalar algo?</h3>
+          <p class="mt-2 text-slate-600">No. Accedes desde el navegador. Te damos la demo por email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO (SIN FORMULARIO) ===== -->
+  <section id="contacto" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900">Contacto</h2>
+      <p class="mt-4 text-slate-600 text-lg">
+        ¿Quieres probar la demo o tienes dudas? Escríbenos y te respondemos con los pasos a seguir.
+      </p>
+
+      <div class="mt-8 p-6 rounded-2xl border border-slate-200 bg-slate-50">
+        <p class="text-slate-700">E-mail de contacto:</p>
+        <p class="mt-2">
+          <a href="mailto:Luis.perez.muriel@gmail.com" class="inline-flex items-center gap-2 text-indigo-700 hover:text-indigo-900 font-semibold underline decoration-2">
+            Luis.perez.muriel@gmail.com
+          </a>
+        </p>
+        <p class="mt-4 text-sm text-slate-500">
+          *No recopilamos datos en esta página. Escríbenos directamente para obtener acceso a la demo.
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <a href="#beneficios" class="inline-flex items-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700">
+          Ver beneficios
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="py-10 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-slate-500">
+          © <span id="year"></span> MejoraTuNota. Todos los derechos reservados.
+        </p>
+        <nav class="flex items-center gap-4 text-sm">
+          <a href="#faq" class="text-slate-600 hover:text-indigo-700">FAQ</a>
+          <a href="#contacto" class="text-slate-600 hover:text-indigo-700">Contacto</a>
+          <a href="#beneficios" class="text-slate-600 hover:text-indigo-700">Beneficios</a>
+        </nav>
+      </div>
+      <p class="mt-4 text-xs text-slate-400">
+        Imágenes libres de derechos de autor.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
